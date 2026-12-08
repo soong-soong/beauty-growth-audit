@@ -1,0 +1,12 @@
+{
+  "n": 6,
+  "signal_from": "2023.12 사업보고서 (공시 2024년 3월)",
+  "outcome": "2023→2025 매출 CAGR · 영업이익 변화 (DART 주요계정)",
+  "spearman_score_vs_revenue": 0.4,
+  "spearman_score_vs_op": -0.12,
+  "spearman_continuous_vs_revenue": 0.26,
+  "direction_hits": "4/6",
+  "note": "n=6 탐색적 검증: 통계적 유의성을 주장하지 않음. 규칙 분류 사용(LLM 라벨은 주 사례만 있음).",
+  "median_revenue_cagr": 0.153,
+  "median_op_change": 1.399
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<DOCUMENT-NAME ACODE="11011">사업보고서</DOCUMENT-NAME>
+<BODY>
+<SECTION-1 ACLASS="MANDATORY"><TITLE ATOC="Y" AASSOCNOTE="D-0-1-0-0">I. 회사의 개요</TITLE>
+<P>당사는 의약품 및 화장품을 제조·판매합니다.</P>
+</SECTION-1>
+<SECTION-1 ACLASS="MANDATORY"><TITLE ATOC="Y" AASSOCNOTE="D-0-2-0-0">II. 사업의 내용</TITLE>
+<LIBRARY>
+<SECTION-2 ACLASS="MANDATORY"><TITLE ATOC="Y">1. 사업의 개요</TITLE>
+<P>당사의 헬스케어 사업부는 R&D 투자를 통해 센텔리안24 브랜드를 육성하고 있습니다.</P>
+<P>최근 미국 아마존 등 해외 온라인 채널로 판매를 확대하고 있습니다.</P>
+<TABLE BORDER="1"><TBODY>
+<TR><TD>구분</TD><TD>2025년</TD><TD>2024년</TD></TR>
+<TR><TD>매출액</TD><TD>1,234</TD><TD>1,100</TD></TR>
+</TBODY></TABLE>
+</SECTION-2>
+<SECTION-2 ACLASS="MANDATORY"><TITLE ATOC="Y">7. 기타 참고사항</TITLE>
+<TABLE BORDER="0"><TBODY><TR><TE>환율 변동 및 주요 국가의 관세 정책 변화는 당사 해외 매출과 수익성에 영향을 미칠 수 있으며, 회사는 이를 지속적으로 모니터링하고 있습니다.</TE></TR></TBODY></TABLE>
+<P>홈쇼핑 채널의&nbsp;판매수수료 변동은&cr;수익성에 영향을 줄 수 있습니다.</P>
+</SECTION-2>
+</LIBRARY>
+</SECTION-1>
+<SECTION-1 ACLASS="MANDATORY"><TITLE ATOC="Y">III. 재무에 관한 사항</TITLE>
+<P>재무제표 본문 <SPAN>깨진 태그가 닫히지 않음
+<P>매출채권 대손충당금 1,000,000</P>
+</SECTION-1>
+<SECTION-1 ACLASS="MANDATORY"><TITLE ATOC="Y">IV. 이사의 경영진단 및 분석의견</TITLE>
+<P>당기 매출은 헬스케어 부문 성장에 힘입어 증가하였습니다.</P>
+</SECTION-1>
+</BODY>
+</DOCUMENT>

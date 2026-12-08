@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "green": 9,
+    "yellow": 4,
+    "red": 1
+  },
+  "axes": {
+    "말": "yellow",
+    "숫자": "yellow",
+    "시장": "red",
+    "공급망": "green",
+    "실적": "green",
+    "교차검증": "yellow"
+  }
+}

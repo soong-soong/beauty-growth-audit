@@ -1,0 +1,160 @@
+# ④ 종합 진단 규칙 — 숫자를 바꾸면 신호등이 바뀝니다.
+#
+# 숫자 규칙: direction 이 higher(높을수록 좋음)면  값 >= green → 초록, 값 < red → 빨강, 그 사이 → 노랑
+#                     lower(낮을수록 좋음)면  값 <= green → 초록, 값 > red → 빨강, 그 사이 → 노랑
+# 범주 규칙: map 에서 값 → 신호
+# sensitivity: 임계값을 ±이 비율만큼 옮겨도 신호가 그대로인지 검사 (기준이 임의적이라는 비판 대비)
+
+company: 디케이센텔리안
+sensitivity: 0.2
+
+rules:
+  # ---------- 말 (공시) ----------
+  - id: D1
+    axis: 말
+    name: 사업 설명 문구 안정성
+    metric: disclosure_similarity        # 최신 사업보고서 '사업의 내용' 전년 대비 유사도
+    direction: higher
+    green: 0.80
+    red: 0.60
+    unit: 유사도(0~1)
+    meaning: 낮을수록 사업 설명을 많이 고쳐 쓴 것 (Lazy Prices — 큰 변화 뒤 성과가 나빠지는 경향)
+    next_check: 다음 사업보고서 '사업의 내용'에서 새로 생기거나 빠진 문장 확인
+
+  - id: D2
+    axis: 말
+    name: 위험 문장 비중
+    metric: disclosure_risk_share         # 최신 연간 변화 문장 중 LLM이 위험으로 본 비율
+    direction: lower
+    green: 0.10
+    red: 0.20
+    unit: 비율
+    meaning: 새로 쓰거나 바꾼 문장 중 불리한 내용(감소·악화·규제 등)의 비율
+    next_check: 경영진단의 관세·환율·약가 관련 위험 문장이 늘었는지
+
+  - id: D3
+    axis: 말
+    name: 성장 서술의 초점 (해외·채널)
+    metric: disclosure_growth_focus       # 최신 연간 변화 문장 중 해외지역+플랫폼·채널 비율 (기타 제외)
+    direction: higher
+    green: 0.40
+    red: 0.20
+    unit: 비율
+    meaning: 회사가 성장 이야기를 해외·채널 확대에 얼마나 집중하는지
+    next_check: 해외·채널 문장이 실제 해외 매출 비중 상승으로 이어지는지
+
+  # ---------- 숫자 (채널 손익, M3) ----------
+  - id: N1
+    axis: 숫자
+    name: 화장품 추정 영업이익률 (기본 가정)
+    metric: m3_op_margin
+    direction: higher
+    green: 0.10
+    red: 0.05
+    unit: 비율
+    meaning: 채널 손익 모델 기본값. 회사 목표 '10%대 중반'과 비교
+    next_check: 헬스케어(화장품) 부문 영업이익 공개 여부, 광고선전비율 추이
+
+  - id: N2
+    axis: 숫자
+    name: 보수 시나리오 영업이익률
+    metric: m3_op_margin_conservative
+    direction: higher
+    green: 0.05
+    red: -0.05
+    unit: 비율
+    meaning: 모든 가정이 불리하게 움직여도 남는지 (하방 내성)
+    next_check: 홈쇼핑·온라인 수수료율, 원재료+외주가공비율 변화
+
+  - id: N3
+    axis: 숫자
+    name: 홈쇼핑 10%p → 미국 B2C 전환 손익
+    metric: m3_shift_gain_bn
+    direction: higher
+    green: 1.0
+    red: 0.0
+    unit: 십억원
+    meaning: 해외 확대가 공헌이익을 늘리는지. 미국 광고비가 이익을 상쇄하는지
+    next_check: 미국 광고비율(현재 가정 20~25%)과 미국 오프라인(B2B) 비중
+
+  - id: N4
+    axis: 숫자
+    name: 결과를 가장 크게 흔드는 가정 3개 중 '본인 가정' 수
+    metric: m3_top3_self_assumed
+    direction: lower
+    green: 0
+    red: 1
+    unit: 개
+    meaning: 숫자 축 결론의 신뢰도 (근거 없는 가정에 결과가 좌우되면 경고)
+    next_check: 상위 가정의 근거 자료 확보
+
+  # ---------- 시장 (브랜드, M4) ----------
+  - id: M1
+    axis: 시장
+    name: 센텔리안24 관심×판매 사분면 (3M)
+    metric: m4_quadrant
+    map: {Core: green, Sticky: yellow, Hype-led: yellow, Cooling: red}
+    unit: 사분면
+    meaning: 관심이 판매로 이어지는지 (Core=둘 다↑, Hype-led=관심만↑)
+    next_check: 아마존 Beauty 순위가 49위보다 올라가는지
+
+  - id: M2
+    axis: 시장
+    name: 미국 검색 관심 수준 (비교 브랜드 중위값 대비)
+    metric: m4_interest_level_ratio
+    direction: higher
+    green: 0.5
+    red: 0.2
+    unit: 배
+    meaning: 관심이 늘었더라도 절대 규모가 작으면 인지도 단계
+    next_check: 구글 트렌드 centellian24 / madeca cream 검색량
+
+  # ---------- 공급망 (M4-b) ----------
+  - id: S1
+    axis: 공급망
+    name: 인디 고객 용기 수요 vs 디케이센텔리안 성장 방향
+    metric: supply_indie_aligned
+    map: {true: green, false: yellow}
+    unit: 일치 여부
+    meaning: 펌텍 인디 고객 매출과 브랜드 매출이 같은 방향인지
+    next_check: 펌텍 4Q26 IR 고객 믹스
+
+  # ---------- 실적 확인 ----------
+  - id: R1
+    axis: 실적
+    name: 헬스케어 매출 성장률 (3Q26 전년 대비)
+    metric: healthcare_yoy
+    direction: higher
+    green: 0.20
+    red: 0.0
+    unit: 비율
+    meaning: 말·숫자·시장 신호를 실제 실적이 뒷받침하는지
+    next_check: 4Q26 헬스케어 매출(하나증권 전망 119.6십억원) 달성 여부
+
+  # ---------- 교차검증 (서로 어긋나는지) ----------
+  - id: X1
+    axis: 교차검증
+    name: 말(해외 확대) ↔ 시장(관심 증가)
+    metric: cross_disclosure_market
+    map: {일치: green, 부분: yellow, 불일치: red}
+    unit: 판정
+    meaning: 공시가 해외 확대를 말할 때 해외 소비자 관심도 실제로 느는지
+    next_check: 해외 매출 성장률과 미국 관심 모멘텀이 같이 움직이는지
+
+  - id: X2
+    axis: 교차검증
+    name: 말(홈쇼핑=저수익) ↔ 숫자(채널 공헌이익)
+    metric: cross_disclosure_numbers
+    map: {일치: green, 부분: yellow, 불일치: red}
+    unit: 판정
+    meaning: 공시는 홈쇼핑을 저수익 채널이라 하는데, 공정위 수수료 기준 모델에서도 그런지
+    next_check: 홈쇼핑 반품률·방송 제작비 등 모델에 없는 비용 확인
+
+  - id: X3
+    axis: 교차검증
+    name: 말(해외 확대) ↔ 공급망(해외·인디 수요)
+    metric: cross_disclosure_supply
+    map: {일치: green, 부분: yellow, 불일치: red}
+    unit: 판정
+    meaning: 공시의 성장 이야기를 용기 회사 고객 수요가 뒷받침하는지
+    next_check: 펌텍·코스맥스 해외 고객 비중 추이

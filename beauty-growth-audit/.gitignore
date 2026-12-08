@@ -1,0 +1,12 @@
+# 비밀 키 — 절대 올리지 않기
+.env
+.streamlit/secrets.toml
+
+# 가상환경·캐시
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# DART 원문 캐시 (용량이 크고 언제든 다시 받을 수 있음)
+data/raw/
