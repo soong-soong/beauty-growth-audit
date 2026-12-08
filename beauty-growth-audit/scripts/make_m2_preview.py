@@ -57,6 +57,8 @@ def similarity_chart(sim: pd.DataFrame) -> go.Figure:
     _layout(fig, "사업의 내용 — 전년 대비 문구 유사도",
             "1에 가까울수록 작년 문구를 그대로 둔 것, 낮을수록 많이 고쳐 쓴 것 (문자 2~4gram TF-IDF 코사인, 숫자는 0으로 정규화)")
     fig.update_yaxes(range=[0.3, 1.02], title="코사인 유사도")
+    # '2022.12' 같은 기간 문자열을 숫자로 읽어 2022.5 눈금이 생기지 않도록 범주형 축으로 고정
+    fig.update_xaxes(type="category", categoryorder="array", categoryarray=order)
     fig.update_layout(legend=dict(orientation="h", y=-0.15), height=460)
     return fig
 
